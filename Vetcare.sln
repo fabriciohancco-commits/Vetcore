@@ -8,7 +8,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetCare.Application", "VetC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetCare.Infrastructure", "VetCare.Infrastructure\VetCare.Infrastructure.csproj", "{547F7825-6C08-4FD1-BA5C-CB5497C1D7BE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetcareWebAPI", "VetcareWebAPI\VetcareWebAPI.csproj", "{F71F43E4-9962-46E5-9CC7-0A404050804B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vetcare.WebAPI", "Vetcare.WebAPI\Vetcare.WebAPI.csproj", "{F71F43E4-9962-46E5-9CC7-0A404050804B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
