@@ -4,6 +4,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vetcare", "Vetcare\Vetcare.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vetcare.Domain", "Vetcare.Domain\Vetcare.Domain.csproj", "{5C8EF119-23A3-446B-963B-4CAF366B0832}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetCare.Application", "VetCare.Application\VetCare.Application.csproj", "{8C4B29AE-E394-46AC-B779-7B8E0675B2B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetCare.Infrastructure", "VetCare.Infrastructure\VetCare.Infrastructure.csproj", "{547F7825-6C08-4FD1-BA5C-CB5497C1D7BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetcareWebAPI", "VetcareWebAPI\VetcareWebAPI.csproj", "{F71F43E4-9962-46E5-9CC7-0A404050804B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +24,17 @@ Global
 		{5C8EF119-23A3-446B-963B-4CAF366B0832}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5C8EF119-23A3-446B-963B-4CAF366B0832}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5C8EF119-23A3-446B-963B-4CAF366B0832}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8C4B29AE-E394-46AC-B779-7B8E0675B2B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C4B29AE-E394-46AC-B779-7B8E0675B2B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C4B29AE-E394-46AC-B779-7B8E0675B2B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C4B29AE-E394-46AC-B779-7B8E0675B2B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{547F7825-6C08-4FD1-BA5C-CB5497C1D7BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{547F7825-6C08-4FD1-BA5C-CB5497C1D7BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{547F7825-6C08-4FD1-BA5C-CB5497C1D7BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{547F7825-6C08-4FD1-BA5C-CB5497C1D7BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F71F43E4-9962-46E5-9CC7-0A404050804B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F71F43E4-9962-46E5-9CC7-0A404050804B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F71F43E4-9962-46E5-9CC7-0A404050804B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F71F43E4-9962-46E5-9CC7-0A404050804B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
