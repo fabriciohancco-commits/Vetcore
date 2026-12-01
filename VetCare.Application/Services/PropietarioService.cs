@@ -1,109 +1,64 @@
-﻿
-using Microsoft.EntityFrameworkCore;
-using VetCare.Application.DTOs;
-using VetCare.Application.Interfaces;
+﻿using VetCare.Application.Interfaces;
 using VetCare.Domain.Entities;
 
 namespace VetCare.Application.Services;
 
-public class PropietarioService : IPropietarioService
+public sealed partial class PropietarioService
 {
-    private readonly IApplicationDbContext _context;
+    private readonly IRepository<Propietario> _repository;
 
-    public PropietarioService(IApplicationDbContext context)
+    public PropietarioService(IRepository<Propietario> repository)
     {
-        _context = context;
+        _repository = repository;
     }
 
-    public async Task<List<PropietarioDto>> ObtenerTodosAsync()
+    public async Task<IReadOnlyList<Propietario>> ObtenerTodosAsync(
+        CancellationToken cancellationToken = default)
     {
-        return await _context.Propietarios
-            .AsNoTracking()
-            .OrderBy(p => p.Apellidos)
-            .ThenBy(p => p.Nombres)
-            .Select(p => new PropietarioDto
-            {
-                Id = p.Id,
-                Nombres = p.Nombres,
-                Apellidos = p.Apellidos,
-                Telefono = p.Telefono,
-                Correo = p.Correo,
-                Direccion = p.Direccion
-            })
-            .ToListAsync();
+        return await _repository.GetAllAsync(cancellationToken);
     }
 
-    public async Task<PropietarioDto?> ObtenerPorIdAsync(int id)
-    {
-        return await _context.Propietarios
-            .AsNoTracking()
-            .Where(p => p.Id == id)
-            .Select(p => new PropietarioDto
-            {
-                Id = p.Id,
-                Nombres = p.Nombres,
-                Apellidos = p.Apellidos,
-                Telefono = p.Telefono,
-                Correo = p.Correo,
-                Direccion = p.Direccion
-            })
-            .FirstOrDefaultAsync();
-    }
-
-    public async Task<PropietarioDto> CrearAsync(
-        PropietarioDto propietario)
-    {
-        var entidad = new Propietario
-        {
-            Nombres = propietario.Nombres,
-            Apellidos = propietario.Apellidos,
-            Telefono = propietario.Telefono,
-            Correo = propietario.Correo,
-            Direccion = propietario.Direccion
-        };
-
-        _context.Propietarios.Add(entidad);
-
-        await _context.SaveChangesAsync();
-
-        propietario.Id = entidad.Id;
-
-        return propietario;
-    }
-
-    public async Task<bool> ActualizarAsync(
+    public async Task<Propietario?> ObtenerPorIdAsync(
         int id,
-        PropietarioDto propietario)
+        CancellationToken cancellationToken = default)
     {
-        var entidad = await _context.Propietarios
-            .FirstOrDefaultAsync(p => p.Id == id);
-
-        if (entidad == null)
-            return false;
-
-        entidad.Nombres = propietario.Nombres;
-        entidad.Apellidos = propietario.Apellidos;
-        entidad.Telefono = propietario.Telefono;
-        entidad.Correo = propietario.Correo;
-        entidad.Direccion = propietario.Direccion;
-
-        await _context.SaveChangesAsync();
-
-        return true;
+        return await _repository.GetByIdAsync(id, cancellationToken);
     }
 
-    public async Task<bool> EliminarAsync(int id)
+    public async Task CrearAsync(
+        Propietario propietario,
+        CancellationToken cancellationToken = default)
     {
-        var entidad = await _context.Propietarios
-            .FirstOrDefaultAsync(p => p.Id == id);
+        await _repository.AddAsync(propietario, cancellationToken);
+        await _repository.SaveChangesAsync(cancellationToken);
+    }
 
-        if (entidad == null)
-            return false;
+    public async Task ActualizarAsync(
+        Propietario propietario,
+        CancellationToken cancellationToken = default)
+    {
+        _repository.Update(propietario);
+        await _repository.SaveChangesAsync(cancellationToken);
+    }
 
-        _context.Propietarios.Remove(entidad);
+    public async Task EliminarAsync(
+        Propietario propietario,
+        CancellationToken cancellationToken = default)
+    {
+        _repository.Delete(propietario);
+        await _repository.SaveChangesAsync(cancellationToken);
+    }
 
-        await _context.SaveChangesAsync();
+    public async Task<IReadOnlyList<Propietario>> BuscarAsync(
+        string termino,
+        CancellationToken cancellationToken = default)
+    {
+        var propietarios = await _repository.GetAllAsync(cancellationToken);
 
-        return true;
+        return propietarios
+            .Where(p =>
+                p.Nombres.Contains(termino, StringComparison.OrdinalIgnoreCase) ||
+                p.Apellidos.Contains(termino, StringComparison.OrdinalIgnoreCase))
+            .ToList();
     }
 }
