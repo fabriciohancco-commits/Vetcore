@@ -15,8 +15,4 @@
       <ProjectReference Include="..\VetCare.Infrastructure\VetCare.Infrastructure.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Controllers\" />
-    </ItemGroup>
-
 </Project>
